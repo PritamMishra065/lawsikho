@@ -12,6 +12,10 @@ py -3.12 -m venv .venv
 
 Open `http://127.0.0.1:8000`. From a second PowerShell terminal, run `.\.venv\Scripts\python.exe smoke_test.py` for a generated-PDF check.
 
+## Try the assessment demo
+
+Click **Load sample manuscript** to fill in a fictional three-chapter PDF and its metadata. Check the rights box for the sample, then click **Create submission bundle**. The ZIP contains a chaptered EPUB, a JPEG cover, the submission card, and the conversion report. The sample is for testing the conversion. Use your own finished manuscript for a live KDP submission.
+
 ## Deploy on Render
 
 1. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint** and connect the GitHub repository containing this project.
@@ -25,14 +29,14 @@ For a live assessment, open the app before the 120-minute clock starts; Render's
 1. Upload a text PDF and supply exact title, author, description, keywords, and language. Confirm rights and choose the correct AI content category.
 2. Unzip the downloaded bundle. Inspect the conversion report and compare `book.epub` with the source PDF in Kindle Previewer or KDP's online preview.
 3. Sign in to [KDP](https://kdp.amazon.com/), create a Kindle eBook, complete book details, upload `book.epub` and `cover.jpg`, preview, fill out all required fields, and submit. The submission card lists the details and steps.
-4. Capture the KDP Bookshelf status and submission time as evidence. **In Review** means submitted; **Live** occurs after Amazon's review.
+4. Once the KDP Bookshelf shows **In Review**, return to the app and click **Record KDP submission** to stop the timer and show the recorded time. Capture the app timer and KDP Bookshelf status as evidence. Amazon shows **Live** after the book is available for purchase.
 
 ### Boundaries
 
 - This prototype supports text-heavy PDFs up to 25 MB and 300 pages. It rejects image-only scans and encrypted PDFs. Run OCR or prepare those in Kindle Create first.
 - PDF images, complex tables, equations, columns, footnotes, links, and exact typography may be lost or reordered in the reflowable EPUB. The conversion report warns when pages contain images. Do not submit without previewing.
 - The generated cover is a simple starting point. Check its text and suitability before publishing.
-- The server processes files for the request and does not intentionally save them. A public deployment still transmits the PDF to its host. The browser timer is local to that browser session.
+- The app processes PDFs for each request and has no manuscript storage. Large multipart uploads can use temporary server files. A public deployment transmits the PDF to its host. The timer and publisher confirmation are local to the browser tab.
 - This app does not claim automatic KDP publication. No public KDP publishing API is integrated, and the publisher must make account, rights, disclosure, and price decisions on KDP.
 
 See [DESIGN.md](DESIGN.md) for the architecture, time budget, costs, and tradeoffs.

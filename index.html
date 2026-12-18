@@ -3,9 +3,11 @@
 <title>Kindle Ready — PDF to submission</title>
 <style>
 :root{font-family:Inter,system-ui,-apple-system,sans-serif;color:#14243c;background:#f4f1ea}*{box-sizing:border-box}body{margin:0}header{background:#14243c;color:#fff;padding:18px max(24px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between}header b{font-size:20px;letter-spacing:-.04em}header span{font-size:12px;color:#d9c390;text-transform:uppercase;letter-spacing:.12em}main{max-width:1120px;margin:auto;padding:58px 24px 90px}.eyebrow{text-transform:uppercase;color:#996b25;font-size:12px;font-weight:700;letter-spacing:.18em}h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,72px);letter-spacing:-.055em;line-height:1.04;max-width:720px;margin:16px 0 20px}p.lead{font-size:18px;line-height:1.6;max-width:690px;color:#586579;margin-bottom:44px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px}.card{background:#fff;border:1px solid #e5dfd3;border-radius:18px;box-shadow:0 12px 32px #14243c0a;padding:32px}.card h2{font-family:Georgia,serif;font-size:27px;margin:0 0 22px}label{display:block;font-size:13px;font-weight:700;margin:18px 0 8px}input,textarea,select{width:100%;border:1px solid #cdd3d8;border-radius:8px;padding:12px 14px;background:#fff;color:#14243c;font:inherit}textarea{min-height:105px;resize:vertical}input[type=file]{padding:22px;border:1px dashed #8796a8;background:#f8fafb}input:focus,textarea:focus,select:focus{outline:2px solid #bb9b60;outline-offset:1px}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.check{display:flex;align-items:flex-start;gap:10px;font-weight:500;line-height:1.5}.check input{width:auto;margin-top:4px}button{width:100%;border:0;border-radius:9px;background:#c9a96c;color:#17263c;font-weight:800;font-size:15px;padding:16px;cursor:pointer;margin-top:22px}button:disabled{opacity:.5;cursor:wait}.small{color:#657184;font-size:13px;line-height:1.55}.steps{padding-left:20px;margin:0}.steps li{padding:0 0 24px 12px;line-height:1.4}.steps li::marker{color:#a27736;font-weight:700}.steps strong{display:block;margin-bottom:5px}.steps span{color:#647084;font-size:14px}.timer{padding:19px;background:#f2eee4;border-radius:10px;margin-top:14px;font-size:14px}.timer b{font-size:25px;display:block;margin-top:6px;font-variant-numeric:tabular-nums}a{color:#775224}#status{margin-top:16px;white-space:pre-wrap;font-size:14px}#status.error{color:#a12c2c}footer{padding-top:36px;color:#748092;font-size:12px}@media(max-width:760px){.layout{grid-template-columns:1fr}.card{padding:23px}.row{grid-template-columns:1fr}main{padding-top:38px}}
+.secondary{width:auto;margin:0;padding:8px 11px;border:1px solid #b69354;background:transparent;font-size:13px}.timer-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 </style></head><body><header><b>Kindle Ready</b><span>PDF → KDP submission</span></header><main>
 <div class="eyebrow">A focused publishing workflow</div><h1>From manuscript to Kindle submission.</h1><p class="lead">Upload a text PDF. Get a reflowable EPUB, a simple cover, and a KDP submission card. Review the result, then submit it through your own KDP account.</p>
 <div class="layout"><section class="card"><h2>Prepare your book</h2><form id="form">
+<button class="secondary" id="load-sample" type="button">Load sample manuscript</button>
 <label for="pdf">Manuscript PDF</label><input id="pdf" name="pdf" type="file" accept="application/pdf,.pdf" required><div class="small">Text PDFs up to 25 MB and 300 pages. Scans need OCR first.</div>
 <div class="row"><div><label for="title">Book title</label><input id="title" name="title" maxlength="180" required placeholder="The Working Draft"></div><div><label for="author">Author name</label><input id="author" name="author" maxlength="120" required placeholder="Your publishing name"></div></div>
 <label for="description">Book description</label><textarea id="description" name="description" maxlength="4000" placeholder="Describe the book for the KDP listing"></textarea>
@@ -13,10 +15,111 @@
 <label for="ai_content">AI content in your source manuscript or cover</label><select id="ai_content" name="ai_content" required><option value="" disabled selected>Choose the accurate answer</option><option value="none">No AI generated content</option><option value="assisted">AI assisted editing only</option><option value="generated">AI generated content — disclose in KDP</option></select>
 <label class="check"><input type="checkbox" name="rights" value="yes" required>I have the rights needed to publish this manuscript and will verify all KDP details before submission.</label>
 <button id="submit" type="submit">Create submission bundle</button><div id="status" role="status" aria-live="polite"></div></form></section>
-<aside class="card"><h2>The 120 minute path</h2><ol class="steps"><li><strong>Prepare · ~10 min</strong><span>Upload, check extraction and download the bundle.</span></li><li><strong>Preview · ~20 min</strong><span>Check text, headings and layout in Kindle Previewer or KDP Online Previewer.</span></li><li><strong>Submit · ~30 min</strong><span>Complete KDP details, rights, content, pricing and publish.</span></li></ol><div class="timer">Time since you started <b id="clock">00:00</b><span class="small">Target: submit to KDP within 02:00. This timer stays in this browser.</span></div><p class="small">KDP submission requires your signed-in account and a final human review. Amazon's approval happens after submission. Image-heavy books need extra layout work.</p><p><a href="https://kdp.amazon.com/" target="_blank" rel="noopener noreferrer">Open KDP ↗</a></p></aside></div><footer>Files are processed in memory for this request and are not stored by the app. Avoid uploading confidential material to a public demo host.</footer></main>
+<aside class="card"><h2>The 120 minute path</h2><ol class="steps"><li><strong>Prepare · ~10 min</strong><span>Upload, check extraction and download the bundle.</span></li><li><strong>Preview · ~20 min</strong><span>Check text, headings and layout in Kindle Previewer or KDP Online Previewer.</span></li><li><strong>Submit · ~30 min</strong><span>Complete KDP details, rights, content, pricing and publish.</span></li></ol><div class="timer">Time since your first conversion <b id="clock">00:00:00</b><span class="small">Record the submission after your KDP Bookshelf shows <strong>In Review</strong>. Amazon's review time is outside the 120-minute target.</span><div class="timer-actions"><button class="secondary" id="record-submission" type="button" disabled>Record KDP submission</button><button class="secondary" id="reset-timer" type="button" disabled>Reset timer</button></div><p class="small" id="submission-status" role="status" hidden></p></div><p class="small">KDP submission requires your signed-in account and final review.</p><p><a href="https://kdp.amazon.com/" target="_blank" rel="noopener noreferrer">Open KDP ↗</a></p></aside></div><footer>The app processes PDFs for the conversion request. Use the sample or a non-confidential manuscript on a public demo.</footer></main>
 <script>
-const form=document.querySelector('#form'),status=document.querySelector('#status'),button=document.querySelector('#submit');let started=Number(sessionStorage.getItem('startedAt'))||0;
-function tick(){if(!started)return;const mins=Math.floor((Date.now()-started)/60000);document.querySelector('#clock').textContent=String(Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')}
-setInterval(tick,1000);tick();
-form.addEventListener('submit',async e=>{e.preventDefault();if(!started){started=Date.now();sessionStorage.setItem('startedAt',String(started));tick()}button.disabled=true;status.className='';status.textContent='Reading the PDF and preparing your EPUB…';try{const r=await fetch('/api/convert',{method:'POST',body:new FormData(form)});if(!r.ok){let error;try{error=(await r.json()).detail}catch{error='Conversion failed'}throw Error(error)}const blob=await r.blob(),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kindle-submission.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Bundle downloaded. Open conversion-report.json, preview book.epub, then submit via KDP.'}catch(err){status.className='error';status.textContent=err.message}finally{button.disabled=false}});
+const form = document.querySelector('#form');
+const fileInput = document.querySelector('#pdf');
+const status = document.querySelector('#status');
+const submitButton = document.querySelector('#submit');
+const sampleButton = document.querySelector('#load-sample');
+const recordButton = document.querySelector('#record-submission');
+const resetButton = document.querySelector('#reset-timer');
+const clock = document.querySelector('#clock');
+const submissionStatus = document.querySelector('#submission-status');
+let startedAt = Number(sessionStorage.getItem('startedAt')) || 0;
+let submittedAt = Number(sessionStorage.getItem('submittedAt')) || 0;
+let bundleCreated = sessionStorage.getItem('bundleCreated') === 'true';
+
+function updateClock() {
+    const seconds = startedAt ? Math.max(0, Math.floor(((submittedAt || Date.now()) - startedAt) / 1000)) : 0;
+    clock.textContent = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+        .map(value => String(value).padStart(2, '0')).join(':');
+}
+
+function updateTimerControls() {
+    recordButton.disabled = !bundleCreated || !startedAt || Boolean(submittedAt);
+    resetButton.disabled = !startedAt;
+    submissionStatus.hidden = !submittedAt;
+    submissionStatus.textContent = submittedAt
+        ? `Submission recorded at ${new Date(submittedAt).toLocaleString()}. Publisher confirmation.` : '';
+    updateClock();
+}
+
+function showStatus(message, error = false) {
+    status.textContent = message;
+    status.classList.toggle('error', error);
+}
+
+recordButton.addEventListener('click', () => {
+    submittedAt = Date.now();
+    sessionStorage.setItem('submittedAt', String(submittedAt));
+    updateTimerControls();
+});
+
+resetButton.addEventListener('click', () => {
+    startedAt = submittedAt = 0;
+    bundleCreated = false;
+    for (const key of ['startedAt', 'submittedAt', 'bundleCreated']) sessionStorage.removeItem(key);
+    updateTimerControls();
+});
+
+sampleButton.addEventListener('click', async () => {
+    sampleButton.disabled = submitButton.disabled = true;
+    try {
+        const response = await fetch('/sample.pdf');
+        if (!response.ok) throw new Error('Could not load the sample manuscript.');
+        const files = new DataTransfer();
+        files.items.add(new File([await response.blob()], 'sample-manuscript.pdf', {type: 'application/pdf'}));
+        fileInput.files = files.files;
+        form.elements.title.value = 'The Neighborhood Seed Library';
+        form.elements.author.value = 'Jamie Example';
+        form.elements.description.value = 'A short fictional story about neighbors sharing seeds.';
+        form.elements.keywords.value = 'community gardening, seed sharing';
+        form.elements.language.value = 'en';
+        form.elements.ai_content.value = 'generated';
+        form.elements.rights.checked = false;
+        showStatus('Sample loaded. Check the rights box and create the bundle to test the app.');
+    } catch (error) {
+        showStatus(error.message, true);
+    } finally {
+        sampleButton.disabled = submitButton.disabled = false;
+    }
+});
+
+form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!startedAt) {
+        startedAt = Date.now();
+        sessionStorage.setItem('startedAt', String(startedAt));
+        updateTimerControls();
+    }
+    sampleButton.disabled = submitButton.disabled = true;
+    showStatus('Reading the PDF and preparing your EPUB…');
+    try {
+        const response = await fetch('/api/convert', {method: 'POST', body: new FormData(form)});
+        if (!response.ok) {
+            const {detail} = await response.json().catch(() => ({}));
+            throw new Error(typeof detail === 'string' ? detail : 'Conversion failed.');
+        }
+        const url = URL.createObjectURL(await response.blob());
+        const download = document.createElement('a');
+        download.href = url;
+        download.download = 'kindle-submission.zip';
+        document.body.appendChild(download);
+        download.click();
+        download.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        bundleCreated = true;
+        sessionStorage.setItem('bundleCreated', 'true');
+        updateTimerControls();
+        showStatus('Bundle downloaded. Read the conversion report, preview the EPUB, then submit through KDP.');
+    } catch (error) {
+        showStatus(error.message, true);
+    } finally {
+        sampleButton.disabled = submitButton.disabled = false;
+    }
+});
+
+updateTimerControls();
+setInterval(updateClock, 1000);
 </script></body></html>

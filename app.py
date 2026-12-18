@@ -16,7 +16,7 @@ from xml.etree import ElementTree as ET
 
 import fitz
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from PIL import Image, ImageDraw, ImageFont
 
 app = FastAPI(title="Kindle Ready", docs_url=None, redoc_url=None)
@@ -32,6 +32,15 @@ def home():
 @app.get("/health")
 def health():
     return {"ok": True}
+
+
+@app.get("/sample.pdf")
+def sample_manuscript():
+    return FileResponse(
+        Path(__file__).with_name("sample-manuscript.pdf"),
+        media_type="application/pdf",
+        filename="sample-manuscript.pdf",
+    )
 
 
 def clean(value: str, limit: int) -> str:
